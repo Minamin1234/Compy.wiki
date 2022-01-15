@@ -29,8 +29,11 @@ def ShowHelp(self) -> void:
 ### 概要 - Overview
 ```py
 import Compy
+from typing import NoReturn as void
+from typing import List
 
-class NEWMODULE(MModule):
+
+class NEWMODULE(Compy.MModule):
     def __init__(self):
         self.ModuleName = "newmodule"
         self.Commands = ["hello","foo"]
@@ -53,7 +56,11 @@ CmdDev.Run()
 ユーザ定義のモジュールを定義するには`MModule`クラスから継承します．<br>
 以下のコードが必ず記述すべき内容です．<br>
 ```py
-class NEWMODULE(MModule):
+import Compy
+from typing import NoReturn as void
+from typing import List
+
+class NEWMODULE(Compy.MModule):
     def __init__(self):
         self.ModuleName = ""
         self.Commands = [""]
@@ -64,14 +71,21 @@ class NEWMODULE(MModule):
 ```
 今回は`NEWMODULE`という名称のモジュールを定義すると仮定します．<br>
 `hello`コマンド，`foo`コマンドを定義し，"Hello World!"と"foofoofoofoofoo"をコンソール上に出力するモジュールを定義します．<br>
-* `MModule`クラスから継承します．<br>
+* `import Compy`に加えて，`from typing import NoReturn as void`と`from typing import List`を追加します．
+```py
+import Compy
+from typing import NoReturn as void
+from typing import List
+```
+
+* `Compy.MModule`クラスから継承します．<br>
 ```py
 class NEWMODULE(MModule):
 ```
 
 * コンストラクタを定義します．
 ```py
-class NEWMODULE(MModule):
+class NEWMODULE(Compy.MModule):
     def __init__(self):
 ```
 
@@ -117,21 +131,21 @@ newmodule = NEWMODULE()
 * コマンドクラス`MCommand`もインスタンス化します．<br>
 ```py
 newmodule = NEWMODULE()
-CmdDev = MCommand()
+CmdDev = Compy.MCommand()
 ```
 
-* `MCommand`の`IncludeNewModule()`を実行します．<br>
+* `Compy.MCommand`の`IncludeNewModule()`を実行します．<br>
 引数には先ほどインスタンス化した`newmodule`を指定します．<br>
 ```py
 newmodule = NEWMODULE()
-CmdDev = MCommand()
+CmdDev = Compy.MCommand()
 CmdDev.IncludeNewModule(newmodule)
 ```
 
-* 普段通り，`MCommand`の`Run()`を実行します．<br>
+* 普段通り，`Compy.MCommand`の`Run()`を実行します．<br>
 ```py
 newmodule = NEWMODULE()
-CmdDev = MCommand()
+CmdDev = Compy.MCommand()
 CmdDev.IncludeNewModule(newmodule)
 
 CmdDev.Run()
@@ -150,7 +164,11 @@ CmdDev.Run()
 
 ### 最終結果
 ```py
-class NEWMODULE(MModule):
+import Compy
+from typing import NoReturn as void
+from typing import List
+
+class NEWMODULE(Compy.MModule):
     def __init__(self):
         self.ModuleName = "newmodule"
         self.Commands = ["hello","foo"]
@@ -168,4 +186,10 @@ class NEWMODULE(MModule):
         for cmd in self.Commands:
             print(self.ModuleName + "." + cmd)
         return
+
+newmodule = NEWMODULE()
+CmdDev = Compy.MCommand()
+CmdDev.IncludeNewModule(newmodule)
+
+CmdDev.Run()
 ```
