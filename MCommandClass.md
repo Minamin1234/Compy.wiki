@@ -2,7 +2,9 @@
 
 ## 概要 - About
 コマンドアプリケーション上でコマンドによる振る舞いを提供する為のクラスモジュール本体．<br>
-基底クラスからの継承でユーザ定義のコマンドと機能の実装も可能．
+基底クラスからの継承でユーザ定義のコマンドと機能の実装も可能．<br>
+具体的には，コンソールからコマンド入力を受け取り，コマンドの解釈，対象モジュール・命令キーワード・引数を読み取る．<br>
+そして，その対象モジュールにコマンドを実行させる．
 
 ## 属性 - attribute
 ```py
@@ -11,6 +13,10 @@ DefaultCommands:List[str] = ["help","quit"]
 ModuleSprt:str = "."
 SprtInArgs:str = ","
 ```
+* `Modules:List[MModule]`はモジュールクラスのリスト標準のモジュール，ユーザ定義のモジュールを格納します．
+* `DefaultCommands:List[str]`はコマンドクラス本体の備え付けのモジュール名なしで呼び出し可能なコマンドです．
+* `ModuleSprt:str = "."`はモジュール内のコマンドを示す為の区切り文字
+* `SprtInArgs:str = ","`は引数内での区切りを示す為の文字
 
 ## メゾット(ユーザが実行可能)
 ```py
@@ -21,6 +27,12 @@ def ShowAllModuleCommandInfo(self) -> void:
 def ShowAllDefaultCommands(self) -> void:
 def ExecuteCommand(self,args:List[str]) -> void:
 ```
+* `Run(self) -> void:`はコマンド読み取り・実行のループを開始する為の関数です．
+* `DecodeArgs(self,words:str) -> List[str]:`は入力された文字列から区切り文字に従って命令文引数を解釈してリストにします．
+* `IncludeNewModule(self,module:MModule) -> void:`は定義したモジュールをコマンドクラス本体にインクルードします．
+* `ShowAllModuleCommandInfo(self) -> void:`は本体にインクルードされたモジュールすべてのコマンド一覧を表示させます．
+* `ShowAllDefaultCommands(self) -> void:`は本体の備え付けコマンド一覧を表示させます．
+* `ExecuteCommand(self,args:List[str]) -> void:`はコマンドを実行します．
 
 ## イベント(ユーザによる実行は不可．定義のみが可能)
 ```py
