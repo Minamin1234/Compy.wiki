@@ -53,28 +53,3 @@ math.help()
 
 ### `math.help()`
 数学コマンド一覧を表示します．
-
-
-
-## 例
-### `std.print([text])`
-* `std.print(Hello World!)`<br>
-->`Hello World!`
-* `std.print(hogehoge)`<br>
-->`hogehoge`
-
-### `std.help()`(または`std.help`)
-* `std.help()`
-```
-----------Commands----------
-std.print
-std.help
-```
-
-### `help`
-* `help`
-```
-----------DefaultCommands----------
-help
-quit
-```
