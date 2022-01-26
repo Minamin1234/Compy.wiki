@@ -38,6 +38,11 @@ def ExecuteCommand(self,args:List[str]) -> void:
 ```py
 none
 ```
+### v3.0から追加
+```py
+def PrintString(self,value) -> void:
+```
+* `PrintString(self,value)`は`MCommand`クラス内で文字出力される際に呼ばれます．
 
 ## 使用方法 - How To Use
 ### ダイジェスト - Overview
