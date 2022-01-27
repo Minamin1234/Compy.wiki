@@ -18,6 +18,12 @@ SprtInArgs:str = ","
 * `ModuleSprt:str = "."`はモジュール内のコマンドを示す為の区切り文字
 * `SprtInArgs:str = ","`は引数内での区切りを示す為の文字
 
+### v3.0から追加
+```py
+Version:str = "-.-beta"
+```
+* `Version:str`バージョン情報を表します．
+
 ## メゾット(ユーザが実行可能)
 ```py
 def Run(self) -> void:
@@ -41,8 +47,10 @@ none
 ### v3.0から追加
 ```py
 def PrintString(self,value) -> void:
+def Execute(self,word:str,data:MData=None) -> MResult:
 ```
 * `PrintString(self,value)`は`MCommand`クラス内で文字出力される際に呼ばれます．
+* `Execute(self,word:str,data:MData=None)`はコマンドから解読・コマンドの実行までの一連の処理を行います．
 
 ## 使用方法 - How To Use
 ### ダイジェスト - Overview
