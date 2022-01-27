@@ -11,10 +11,17 @@ Commands:List[str] = []
 * `ModuleName:str`モジュールの名称．コマンドにて呼び出す際のキーワードになります．
 * `Commands:List[str]`モジュール内のコマンド一覧です．
 
+### v3.0から追加
+```py
+CommandDevice = None
+```
+* `CommandDevice`はこのモジュールを所有するコマンドデバイス(型はMCommand型)
+
 ## メゾット(ユーザが実行可能)
 ```py
-none
+def SetCmdDev(self,newcmddev):
 ```
+* `SetCmdDev(self,newcmddev)`はこのモジュールを所有するコマンドデバイスを登録します．
 
 ## イベント(ユーザによる実行は不可．定義のみが可能)
 ```py
@@ -22,9 +29,27 @@ def __init__(self) -> void:
 def ExecuteCommand(self,args:List[str]) -> void:
 def ShowHelp(self) -> void:
 ```
+
 * `def __init__(self) -> void:`はこのモジュールがインスタンス化(=本体へのモジュールの導入)される際に呼ばれます．
-* `def ExecuteCommand(self,args:List[str]) -> void:`はコンソール上で本モジュールが指定され，実行されようとする際に呼ばれます．
+* ~~`def ExecuteCommand(self,args:List[str]) -> void:`はコンソール上で本モジュールが指定され，実行されようとする際に呼ばれます．~~
 * `def ShowHelp(self) -> void:`はモジュールコマンドの一覧を表示されようとする際に呼ばれます．
+
+### v3.0での変更
+```py
+def ExecuteCommand(self,args:List[str],data:MData=None) -> MResult:
+```
+* `ExecuteCommand(self,args:List[str],data:MData=None) -> MResult:`は引数の`data:MData=None`の追加と，戻り値`-> MResult`に変更．
+
+#### 概要
+* `ExecuteCommand(self,args:List[str],data:MData=None)`はコンソール上で本モジュールが指定され，実行されようとする際に呼ばれます．
+
+### v3.0で追加
+```py
+def PrintString(self,value) -> void:
+```
+* `PrintString(self,value)`はコマンドの実行結果を出力しようとする際に呼ばれます。
+
+
 ## ユーザ定義のモジュールを定義する - How to define user's module.
 ### 概要 - Overview
 ```py
